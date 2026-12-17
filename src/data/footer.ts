@@ -33,10 +33,20 @@ export const footerIndustries = [
   { label: "Enterprise", href: "/industries/enterprise-organizations" },
 ];
 
+export const footerBusinessDomains = [
+  { label: "Technology & Software", href: "/business-domains/technology-software" },
+  { label: "HR & Workforce", href: "/business-domains/hr-workforce" },
+  { label: "Education & Training", href: "/business-domains/education-training" },
+  { label: "Finance", href: "/business-domains/finance" },
+  { label: "Agriculture", href: "/business-domains/agriculture" },
+  { label: "Automobile & Spare Parts", href: "/business-domains/automobile-spare-parts" },
+  { label: "Media & Marketing", href: "/business-domains/media-marketing" },
+  { label: "Healthcare", href: "/business-domains/healthcare" },
+];
+
 export const footerResources = [
   { label: "Insights", href: "/insights" },
   { label: "Case Studies", href: "/insights" },
-  { label: "Technology", href: "/technology" },
 ];
 
 export const footerLegal = [

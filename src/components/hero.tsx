@@ -36,7 +36,7 @@ export function Hero() {
           </motion.div>
 
           <motion.h1
-            className="mt-8 text-[43px] sm:text-[55px] md:text-[67px] lg:text-[67px] xl:text-[79px] font-bold text-text leading-[1.05] tracking-tight text-balance"
+            className="mt-8 text-[33px] sm:text-[45px] md:text-[57px] lg:text-[57px] xl:text-[69px] font-bold text-text leading-[1.05] tracking-tight text-balance"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -55,10 +55,10 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            BLACK VAVE CORPORATION helps organizations build, modernize,
-            automate, and scale digital businesses through software engineering,
-            AI, automation, cloud technologies, and strategic technology
-            solutions.
+            BLACK VAVE CORPORATION is a multi-domain product and service company.
+            We build technology solutions for customers and provide workforce,
+            training and domain-focused services across nine approved business
+            areas.
           </motion.p>
 
           <motion.div
@@ -88,7 +88,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            {["Software Engineering", "AI & Automation", "Cloud & DevOps", "Digital Transformation"].map(
+            {["Business Domains", "Software Engineering", "HR & Workforce", "Technology Solutions"].map(
               (item) => (
                 <span key={item} className="text-xs md:text-sm text-text-dim font-medium tracking-wide">
                   {item}

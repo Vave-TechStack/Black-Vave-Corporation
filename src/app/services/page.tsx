@@ -3,12 +3,13 @@ import { PageHero } from "@/components/ui/page-hero";
 import { ServiceCard } from "@/components/services/service-card";
 import { services } from "@/data/services";
 import { Reveal } from "@/components/ui/reveal";
+import { DomainServices } from "@/components/services/domain-services";
 import { CTASection } from "@/components/cta-section";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore BLACK VAVE CORPORATION's enterprise capabilities: software engineering, AI & automation, digital transformation, cloud & DevOps, enterprise applications, data & analytics and digital experience.",
+    "Explore BLACK VAVE CORPORATION services across technology, HR and workforce, education and training, finance support, agriculture, automobile, media, healthcare and food domains. Existing service detail pages remain the source of truth.",
   alternates: { canonical: "/services" },
 };
 
@@ -17,8 +18,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Capabilities Built for Serious Organizations"
-        description="From software engineering to AI-powered automation, we deliver the technology capabilities enterprises need to build, modernize and scale."
+        title="Capabilities Across Nine Business Domains"
+        description="From software engineering and dedicated teams to manpower, recruitment, HR consultancy, training and domain support, our services are presented with scope and availability kept clear."
       />
 
       <section className="py-16 md:py-20 bg-primary">
@@ -40,6 +41,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <DomainServices />
 
       <CTASection
         title="Not Sure Where to Start?"

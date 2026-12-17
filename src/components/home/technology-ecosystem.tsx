@@ -38,21 +38,22 @@ export function TechnologyEcosystem() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
               <p className="text-accent text-sm font-semibold uppercase tracking-[0.2em] mb-3">
-                Technology
+                Technology &amp; Software Domain
               </p>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text text-balance">
                 An Ecosystem, Not a Logo Wall
               </h2>
               <p className="mt-4 text-lg text-text-muted">
-                We treat technology as an integrated ecosystem — choosing and
-                combining the right tools for each layer of your digital stack.
+                Within our Technology &amp; Software Business Domain, we treat technology
+                as an integrated ecosystem — choosing and combining the right tools
+                for each layer of a customer&apos;s digital stack.
               </p>
             </div>
             <Link
-              href="/technology"
+              href="/business-domains/technology-software"
               className="inline-flex items-center gap-2 text-accent font-semibold hover:gap-3 transition-all group shrink-0"
             >
-              Explore Our Stack
+              Explore Technology &amp; Software
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

@@ -12,6 +12,7 @@ import { IndustryOutcomes } from "@/components/industries/industry-outcomes";
 import { IndustryEngagement } from "@/components/industries/industry-engagement";
 import { IndustryFAQ } from "@/components/industries/industry-faq";
 import { RelatedIndustries } from "@/components/industries/related-industries";
+import { IndustryDomainLinks } from "@/components/industries/related-business-domains";
 import { IndustryCTA } from "@/components/industries/industry-cta";
 import { IndustryTheme } from "@/components/industries/industry-theme";
 
@@ -153,6 +154,7 @@ export default async function IndustryDetailPage({ params }: Props) {
         <IndustryOutcomes industry={industry} />
         <IndustryEngagement industry={industry} />
         <IndustryFAQ faqs={industry.faqs} industryTitle={industry.title} />
+        <IndustryDomainLinks industrySlug={industry.slug} />
         <RelatedIndustries related={related} />
         <IndustryCTA industry={industry} />
       </IndustryTheme>

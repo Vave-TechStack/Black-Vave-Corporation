@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
+import { businessDomains } from "@/data/business-domains";
 import { insights } from "@/data/insights";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.blackvave.com";
@@ -12,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/solutions",
     "/industries",
-    "/technology",
+    "/business-domains",
     "/insights",
     "/careers",
     "/contact",
@@ -41,6 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const businessDomainRoutes = businessDomains.map((domain) => ({
+    url: `${baseUrl}/business-domains/${domain.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   const insightRoutes = insights.map((article) => ({
     url: `${baseUrl}/insights/${article.slug}`,
     lastModified: new Date(article.date),
@@ -48,5 +56,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...industryRoutes, ...insightRoutes];
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...industryRoutes,
+    ...businessDomainRoutes,
+    ...insightRoutes,
+  ];
 }

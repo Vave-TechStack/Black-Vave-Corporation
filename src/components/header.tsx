@@ -48,7 +48,7 @@ export function Header() {
       <div className="container-main flex items-center justify-between h-16 md:h-20">
           <Logo className="shrink-0" />
 
-          <nav className="hidden lg:flex items-center" aria-label="Primary navigation">
+          <nav className="hidden xl:flex items-center" aria-label="Primary navigation">
             <ul className="flex items-center gap-1">
               {navigation.map((item) => {
                 const isActive = pathname === item.href;
@@ -75,24 +75,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-primary font-semibold text-sm rounded-sm hover:bg-accent-light transition-colors duration-300"
-            >
-              Talk to Our Experts
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="flex lg:hidden items-center gap-3 shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1 px-4 py-2 bg-accent text-primary font-semibold text-sm rounded-sm hover:bg-accent-light transition-colors duration-300"
-            >
-              <span className="hidden sm:inline">Talk to Our Experts</span>
-              <span className="sm:hidden">Contact</span>
-            </Link>
+          <div className="flex xl:hidden items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -113,7 +96,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-x-0 top-16 md:top-20 bottom-0 bg-primary z-40"
+            className="xl:hidden fixed inset-x-0 top-16 md:top-20 bottom-0 bg-primary z-40"
           >
             <nav
               className="container-main flex h-full flex-col overflow-y-auto overscroll-contain py-4 md:py-8"
@@ -144,14 +127,6 @@ export function Header() {
                   );
                 })}
               </ul>
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="mt-4 md:mt-8 inline-flex items-center justify-center gap-2 w-full shrink-0 px-6 py-4 bg-accent text-primary font-semibold rounded-sm"
-              >
-                Talk to Our Experts
-                <ArrowUpRight className="w-5 h-5" />
-              </Link>
             </nav>
           </motion.div>
         )}

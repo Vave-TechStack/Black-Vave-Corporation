@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { solutions } from "@/data/solutions";
+import { SolutionDomainLinks } from "@/components/solutions/domain-cross-links";
 import { CTASection } from "@/components/cta-section";
 
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Explore BLACK VAVE CORPORATION's solution categories: AI business automation, enterprise workflow platforms, custom applications, digital commerce, customer experience, HR, healthcare, education, publishing and data analytics.",
+    "Explore the software platforms and technology solutions BLACK VAVE builds for customers, with clear links to the approved Business Domains. Listed solutions are customer engagements, not claims of live BVC-operated products.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -17,9 +19,33 @@ export default function SolutionsPage() {
     <>
       <PageHero
         eyebrow="Solutions"
-        title="Solutions That Solve Real Business Problems"
-        description="We build solutions by category — combining the right technology with proven approaches to address specific business challenges across industries."
+        title="Technology Solutions Built for Customers"
+        description="We build software platforms and technology solutions around specific business challenges, and connect each category to the approved Business Domains that own the related services."
       />
+
+      <section className="py-8 md:py-10 bg-secondary border-y border-border">
+        <div className="container-main flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div className="max-w-3xl">
+            <p className="text-accent text-xs font-semibold uppercase tracking-[0.18em] mb-2">
+              Scope Note
+            </p>
+            <p className="text-sm md:text-base text-text-muted leading-relaxed">
+              The categories below describe platforms and technology we can build
+              for customers under an agreed scope. A description does not mean a
+              product is live, hosted or operated by BLACK VAVE. BVC-owned product
+              concepts that are under development or planned are labelled as such
+              on the Business Domains pages.
+            </p>
+          </div>
+          <Link
+            href="/business-domains"
+            className="inline-flex items-center gap-2 text-accent font-semibold shrink-0 hover:gap-3 transition-all"
+          >
+            View Business Domains
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
 
       <section className="py-16 md:py-20 bg-primary">
         <div className="container-main">
@@ -65,6 +91,7 @@ export default function SolutionsPage() {
                       </span>
                     ))}
                   </div>
+                  <SolutionDomainLinks solutionSlug={solution.slug} />
                 </div>
               </Reveal>
             ))}

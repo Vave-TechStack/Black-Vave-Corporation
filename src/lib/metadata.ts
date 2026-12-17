@@ -5,20 +5,25 @@ const SITE_URL = "https://www.blackvave.com";
 
 export const defaultMetadata: Metadata = {
   title: {
-    default: `${SITE_NAME} — Engineering Intelligent Digital Solutions`,
+    default: `${SITE_NAME} — Multi-Domain Products, Services & Technology Solutions`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "BLACK VAVE CORPORATION helps organizations build, modernize, automate, and scale digital businesses through software engineering, AI, automation, cloud technologies, and strategic technology solutions.",
+    "BLACK VAVE CORPORATION is a multi-domain product and service company providing customer technology solutions and services across technology, HR, education, finance, agriculture, automobile, media, healthcare and food-domain services.",
   keywords: [
-    "digital transformation",
-    "software engineering",
-    "AI solutions",
-    "enterprise applications",
-    "cloud infrastructure",
-    "automation",
-    "business technology",
     "BLACK VAVE",
+    "business domains",
+    "multi-domain services",
+    "software engineering",
+    "HR and workforce services",
+    "education and training",
+    "business finance support",
+    "AgriTech",
+    "automobile services",
+    "media and marketing",
+    "healthcare technology",
+    "digital transformation",
+    "automation",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -28,9 +33,9 @@ export const defaultMetadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Engineering Intelligent Digital Solutions`,
+    title: `${SITE_NAME} — Multi-Domain Products, Services & Technology Solutions`,
     description:
-      "BLACK VAVE CORPORATION helps organizations build, modernize, automate, and scale digital businesses through software engineering, AI, automation, cloud technologies, and strategic technology solutions.",
+      "BLACK VAVE CORPORATION is a multi-domain product and service company providing customer technology solutions and services across technology, HR, education, finance, agriculture, automobile, media, healthcare and food-domain services.",
     images: [
       {
         url: "/og-image.png",
@@ -42,9 +47,9 @@ export const defaultMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Engineering Intelligent Digital Solutions`,
+    title: `${SITE_NAME} — Multi-Domain Products, Services & Technology Solutions`,
     description:
-      "BLACK VAVE CORPORATION helps organizations build, modernize, automate, and scale digital businesses.",
+      "BLACK VAVE CORPORATION delivers customer technology solutions and multi-domain services with clear availability status.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -70,7 +75,7 @@ export const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/BVC Logo.png`,
   description:
-    "BLACK VAVE CORPORATION is a modern technology and business solutions company building intelligent digital products, software, AI-powered solutions, automation, digital transformation, and specialized technology services for businesses.",
+    "BLACK VAVE CORPORATION is a multi-domain product and service company delivering customer software and technology solutions alongside workforce, training, finance-support, agriculture, automobile, media, healthcare and food-domain services.",
   sameAs: [] as string[],
   contactPoint: {
     "@type": "ContactPoint",
@@ -90,3 +95,21 @@ export const websiteSchema = {
     "query-input": "required name=search_term_string",
   },
 };
+
+/** Shared breadcrumb structured data for statically generated pages. */
+export function buildBreadcrumbSchema(
+  items: { name: string; path: string }[]
+) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? siteUrl : `${siteUrl}${item.path}`,
+    })),
+  };
+}

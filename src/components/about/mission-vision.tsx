@@ -6,19 +6,19 @@ const items = [
     icon: Eye,
     title: "Our Vision",
     description:
-      "To be a trusted global technology partner helping organizations build intelligent, reliable digital systems that create lasting business value.",
+      "To be a trusted multi-domain partner helping organizations build reliable digital systems and practical capability across technology, workforce, education, finance support and other approved business areas.",
   },
   {
     icon: Target,
     title: "Our Mission",
     description:
-      "To engineer digital solutions and intelligent automation that simplify operations, modernize business processes and help organizations scale with confidence.",
+      "To combine disciplined technology, practical services and clear status labels so customers can choose the right engagement without operational or regulatory claims being implied.",
   },
   {
     icon: Compass,
     title: "Engineering Mindset",
     description:
-      "We believe great technology comes from careful thinking, disciplined engineering and continuous improvement. We measure our work by the outcomes it creates.",
+      "We believe good work comes from careful thinking, disciplined delivery and continuous improvement across software and non-software engagements. We measure our work by the outcomes it creates.",
   },
   {
     icon: Users,

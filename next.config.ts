@@ -53,6 +53,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/api/contact",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },

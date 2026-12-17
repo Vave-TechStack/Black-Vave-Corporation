@@ -6,12 +6,13 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { ServiceIcon } from "@/components/ui/icon-map";
 import { industries } from "@/data/industries";
+import { IndustryDomainCrossLinks } from "@/components/industries/related-business-domains";
 import { CTASection } from "@/components/cta-section";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Explore how BLACK VAVE CORPORATION applies disciplined technology thinking to the specific challenges of healthcare, education, financial services, retail, publishing, manufacturing and more.",
+    "Explore the industries BLACK VAVE CORPORATION serves and their links to our nine approved Business Domains, from healthcare and education to finance, agriculture, manufacturing and more.",
   alternates: { canonical: "/industries" },
 };
 
@@ -21,7 +22,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title="Deep Expertise Across Sectors"
-        description="We apply disciplined technology thinking to the specific challenges each industry faces — combining domain understanding with engineering excellence."
+        description="We apply disciplined technology thinking to the specific challenges each industry faces, and connect each sector to the approved Business Domains that support it."
       />
 
       <section className="py-16 md:py-20 bg-primary">
@@ -79,6 +80,8 @@ export default function IndustriesPage() {
           </div>
         </div>
       </section>
+
+      <IndustryDomainCrossLinks />
 
       <CTASection />
     </>

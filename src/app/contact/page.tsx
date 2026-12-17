@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact-form";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Start a conversation with BLACK VAVE CORPORATION. Contact our team to discuss your project, explore our services or learn how we can help your organization.",
+    "Contact BLACK VAVE CORPORATION about customer technology solutions, workforce and HR services, training, finance support, agriculture, automobile, media, healthcare or food-domain enquiries. Choose an enquiry category and an optional business domain.",
   alternates: { canonical: "/contact" },
 };
 
@@ -50,14 +50,18 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's Build Something Meaningful."
-        description="Tell us about your project and goals. Our team will get back to you to discuss how BLACK VAVE can help."
+        description="Tell us about your requirement and select an enquiry category. You can also choose one of our nine approved Business Domains to help route your message."
       />
 
       <section className="py-16 md:py-20 bg-primary">
         <div className="container-main grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           <div className="lg:col-span-3">
             <Reveal>
-              <h2 className="text-2xl font-bold text-text mb-8">Start a Conversation</h2>
+              <h2 className="text-2xl font-bold text-text mb-3">Start a Conversation</h2>
+              <p className="text-sm text-text-muted mb-8">
+                Choose the category that best matches your requirement. Availability
+                and scope are confirmed for each enquiry.
+              </p>
             </Reveal>
             <Reveal delay={0.1}>
               <ContactForm />

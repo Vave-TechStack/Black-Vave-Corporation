@@ -6,6 +6,7 @@ import {
   footerServices,
   footerSolutions,
   footerIndustries,
+  footerBusinessDomains,
   footerResources,
   footerLegal,
 } from "@/data/footer";
@@ -20,6 +21,7 @@ const columns: FooterColumn[] = [
   { title: "Services", links: footerServices },
   { title: "Solutions", links: footerSolutions },
   { title: "Industries", links: footerIndustries },
+  { title: "Business Domains", links: footerBusinessDomains },
   { title: "Resources", links: footerResources },
 ];
 
@@ -27,7 +29,7 @@ export function Footer() {
   return (
     <footer className="bg-secondary border-t border-border">
       <div className="container-main py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-8 lg:gap-10">
           <div className="lg:col-span-1">
             <Logo />
             <p className="mt-6 text-sm text-text-muted leading-relaxed max-w-xs">

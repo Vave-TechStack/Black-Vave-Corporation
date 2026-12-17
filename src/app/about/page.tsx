@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { AboutPage as ApproachSection } from "@/components/about/approach";
 import { MissionVision } from "@/components/about/mission-vision";
+import { BusinessModelOverview } from "@/components/about/business-model";
 import { LeadershipSection } from "@/components/about/leadership";
 import { CTASection } from "@/components/cta-section";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "BLACK VAVE CORPORATION is a modern technology and business solutions company engineering intelligent digital products, software and automation for organizations.",
+    "BLACK VAVE CORPORATION is a multi-domain product and service company. Learn how customer services, customer-built technology and BVC product concepts are separated across nine approved business domains.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,10 +18,11 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About BLACK VAVE"
-        title="Technology With Purpose. Built for Scale."
-        description="BLACK VAVE CORPORATION is a technology organization dedicated to helping businesses transform ideas into reliable digital products and systems — combining engineering discipline, strategic thinking and intelligent automation."
+        title="Multi-Domain by Design. Built for Scale."
+        description="BLACK VAVE CORPORATION works across nine approved business domains — combining customer-delivered services with technology built for customers and BVC product concepts. Scope and availability are stated explicitly, so planned offerings are never presented as live operations."
       />
       <ApproachSection />
+      <BusinessModelOverview />
       <MissionVision />
       <LeadershipSection />
       <CTASection

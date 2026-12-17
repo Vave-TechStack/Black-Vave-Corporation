@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { isContactRateLimited } from "@/lib/rate-limit";
+import { businessDomainOptions } from "@/data/business-domains";
 
 /**
  * Contact enquiry API.
@@ -17,6 +19,7 @@ import { z } from "zod";
  * submission is accepted and logged server-side, and the response reports
  * delivered: false so the UI can be transparent about delivery status.
  */
+
 
 const MAX_BODY_BYTES = 10 * 1024;
 
@@ -38,6 +41,15 @@ const contactSchema = z.object({
       message: "Please enter a valid phone number",
     }),
   service: z.string().trim().min(1, "Please select a service").max(100),
+  businessDomain: z
+    .string()
+    .trim()
+    .max(100)
+    .optional()
+    .default("")
+    .refine((value) => !value || businessDomainOptions.includes(value), {
+      message: "Please select a valid business domain",
+    }),
   budget: z.string().trim().max(100).optional().default(""),
   message: z
     .string()
@@ -50,26 +62,9 @@ const contactSchema = z.object({
 type ContactSubmission = z.infer<typeof contactSchema>;
 type ContactEmailPayload = Omit<ContactSubmission, "honeypot">;
 
-const RATE_LIMIT_WINDOW_MS = Number(
-  process.env.CONTACT_RATE_LIMIT_WINDOW_MS || 10 * 60 * 1000
-);
-const RATE_LIMIT_MAX = Number(
-  process.env.CONTACT_RATE_LIMIT_MAX || 5
-);
-const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
-
-function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitStore.get(key);
-
-  if (!entry || now > entry.resetAt) {
-    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-
-  entry.count += 1;
-  return entry.count > RATE_LIMIT_MAX;
-}
+// Rate limiting is handled by the shared `contactRateLimiter` instance.
+// It uses an in-memory store by default; replace with a shared store
+// for multi-instance production deployments (see src/lib/rate-limit.ts).
 
 function buildEmailText(submission: ContactEmailPayload): string {
   return [
@@ -80,6 +75,9 @@ function buildEmailText(submission: ContactEmailPayload): string {
     submission.company ? `Company: ${submission.company}` : null,
     submission.phone ? `Phone: ${submission.phone}` : null,
     `Service of interest: ${submission.service}`,
+    submission.businessDomain
+      ? `Business domain: ${submission.businessDomain}`
+      : null,
     submission.budget ? `Budget: ${submission.budget}` : null,
     "",
     "Project description:",
@@ -113,9 +111,9 @@ async function sendContactEmail(
         from,
         to,
         reply_to: submission.email,
-        subject: `New enquiry: ${submission.service} — ${
-          submission.company || submission.name
-        }`,
+        subject: `New enquiry: ${
+          submission.businessDomain || submission.service
+        } — ${submission.company || submission.name}`,
         text: buildEmailText(submission),
       }),
     });
@@ -135,6 +133,9 @@ async function sendContactEmail(
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  // Origin validation: requests without Origin are accepted for compatibility
+  // with non-browser clients. Matching Origin is required when both are present.
+  // Mismatched or malformed Origin is rejected (403).
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
 
@@ -199,10 +200,11 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ success: true, delivered: false });
   }
 
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown";
-  if (isRateLimited(`contact:${ip}`)) {
+  // Use x-vercel-forwarded-for header which Vercel provides as the trusted client IP.
+  // This header is preserved even when using a proxy on top of Vercel.
+  // Falls back to "unknown" when header is missing.
+  const ip = request.headers.get("x-vercel-forwarded-for") || "unknown";
+  if (await isContactRateLimited(`contact:${ip}`)) {
     return NextResponse.json(
       {
         success: false,
@@ -213,7 +215,19 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const { honeypot: _honeypot, ...safeSubmission } = submission;
-  console.log("[contact] New enquiry received:", safeSubmission);
+
+  // Minimal operational logging — do not log PII (name, email, phone, company, message).
+  // IP is included in requestId-aware logs only as non-PII identifier.
+  const requestId = crypto.randomUUID();
+  console.log(
+    "[contact] New enquiry received:",
+    JSON.stringify({
+      requestId,
+      event: "contact-submission",
+      status: "received",
+      timestamp: new Date().toISOString(),
+    })
+  );
 
   const delivered = await sendContactEmail(safeSubmission);
 

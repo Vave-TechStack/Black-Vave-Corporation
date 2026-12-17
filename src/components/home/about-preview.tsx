@@ -45,16 +45,15 @@ export function AboutPreview() {
                 Technology With Purpose. Built for Scale.
               </h2>
               <p className="mt-6 text-lg text-text-muted leading-relaxed">
-                BLACK VAVE CORPORATION is a technology organization dedicated to
-                helping businesses transform ideas into reliable digital products
-                and systems. We combine engineering discipline, strategic thinking
-                and intelligent automation to build technology that delivers
-                measurable business outcomes.
+                BLACK VAVE CORPORATION is a multi-domain product and service
+                company. We combine engineering discipline, practical services and
+                clear scope boundaries across technology, workforce, education, finance, agriculture, automobile, media, healthcare.
               </p>
               <p className="mt-4 text-base text-text-muted leading-relaxed">
-                From enterprise applications to AI-powered automation, we work as a
-                trusted technology partner committed to the long-term success of
-                the organizations we serve.
+                Customer software and technology solutions stay separate from
+                services delivered to customers and from BVC-developed products.
+                Availability is stated explicitly so planned or under-development
+                offerings are never presented as live operations.
               </p>
               <Link
                 href="/about"

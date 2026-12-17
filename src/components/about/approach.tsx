@@ -19,12 +19,12 @@ export function AboutPage() {
               Our Approach
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text text-balance">
-              From Vision to Growth — A Structured Lifecycle
+              From Vision to Growth — A Structured Approach
             </h2>
             <p className="mt-6 text-lg text-text-muted leading-relaxed">
-              Every engagement follows a disciplined lifecycle that moves from
-              strategic clarity to delivered, evolving systems. It is the
-              framework we use to turn ideas into reliable, scalable technology.
+              Across technology and domain services, work moves from strategic
+              clarity to defined delivery and ongoing improvement. It is the
+              framework we use to turn ideas into reliable outcomes.
             </p>
           </div>
         </Reveal>

@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, AlertCircle } from "lucide-react";
+import { businessDomainOptions } from "@/data/business-domains";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -15,6 +16,14 @@ const contactSchema = z.object({
     .optional()
     .refine((v) => !v || /^[+\d][\d\s-]{6,}$/.test(v), "Please enter a valid phone number"),
   service: z.string().min(1, "Please select a service"),
+  businessDomain: z
+    .string()
+    .trim()
+    .max(100)
+    .optional()
+    .refine((value) => !value || businessDomainOptions.includes(value), {
+      message: "Please select a valid business domain",
+    }),
   budget: z.string().optional(),
   message: z.string().min(10, "Please tell us a little more about your project"),
   honeypot: z.string().optional(),
@@ -23,13 +32,15 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 const services = [
-  "Software Engineering",
-  "AI & Intelligent Automation",
-  "Digital Transformation",
-  "Cloud & DevOps",
-  "Enterprise Applications",
-  "Data & Analytics",
-  "Digital Experience",
+  "Software Engineering & Technology Solutions",
+  "Manpower Supply & Staffing",
+  "Recruitment & HR Consultancy",
+  "Education & Training",
+  "Finance Process & Software Support",
+  "Agriculture & AgriTech",
+  "Automobile & Spare Parts Enquiry",
+  "Media & Marketing",
+  "Healthcare Technology",
   "Other",
 ];
 
@@ -56,6 +67,7 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
     defaultValues: {
       service: "",
+      businessDomain: "",
       honeypot: "",
     },
   });
@@ -225,7 +237,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label htmlFor="service" className={labelClasses}>
-            Service of Interest <span className="text-accent">*</span>
+            Enquiry Category <span className="text-accent">*</span>
           </label>
           <select
             id="service"
@@ -234,7 +246,7 @@ export function ContactForm() {
             aria-describedby={errors.service ? "service-error" : undefined}
             {...register("service")}
           >
-            <option value="">Select a service</option>
+            <option value="">Select an enquiry category</option>
             {services.map((service) => (
               <option key={service} value={service}>
                 {service}
@@ -260,6 +272,33 @@ export function ContactForm() {
             ))}
           </select>
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="businessDomain" className={labelClasses}>
+          Business Domain of Interest <span className="text-text-dim">(optional)</span>
+        </label>
+        <select
+          id="businessDomain"
+          className={inputClasses}
+          aria-invalid={!!errors.businessDomain}
+          aria-describedby={
+            errors.businessDomain ? "businessDomain-error" : undefined
+          }
+          {...register("businessDomain")}
+        >
+          <option value="">Select a business domain (optional)</option>
+          {businessDomainOptions.map((domain) => (
+            <option key={domain} value={domain}>
+              {domain}
+            </option>
+          ))}
+        </select>
+        {errors.businessDomain && (
+          <p id="businessDomain-error" className={errorClasses}>
+            {errors.businessDomain.message}
+          </p>
+        )}
       </div>
 
       <div>
