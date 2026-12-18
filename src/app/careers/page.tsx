@@ -1,3 +1,5 @@
+"use client";
+
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
