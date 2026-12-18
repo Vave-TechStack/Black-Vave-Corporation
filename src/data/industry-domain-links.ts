@@ -19,3 +19,10 @@ export const industryDomainSlugs: Record<string, string[]> = {
   "professional-services": ["hr-workforce", "finance", "technology-software"],
   agriculture: ["agriculture", "technology-software"],
 };
+
+export function getBusinessDomainsForIndustry(slug: string): BusinessDomain[] {
+  return (industryDomainSlugs[slug] ?? []).flatMap((domainSlug) => {
+    const domain = getBusinessDomain(domainSlug);
+    return domain ? [domain] : [];
+  });
+}
