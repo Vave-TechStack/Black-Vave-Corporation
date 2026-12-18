@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { CTASection } from "@/components/cta-section";
-import { GraduationCap, UserGraduate, Briefcase } from "lucide-react";
+import { Briefcase, BookUser, CircleUser } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -16,13 +16,13 @@ const experienceLevels = [
     value: "internship",
     label: "Internship",
     description: "0-1 years experience, students and recent graduates",
-    icon: GraduationCap,
+    icon: BookUser,
   },
   {
     value: "fresher",
     label: "Fresher",
     description: "1-2 years experience, early career starters",
-    icon: UserGraduate,
+    icon: CircleUser,
   },
   {
     value: "experienced",
