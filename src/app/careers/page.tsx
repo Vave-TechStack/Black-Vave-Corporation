@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { CTASection } from "@/components/cta-section";
 import { Briefcase, BookUser, CircleUser } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Careers",
+  description:
+    "Join BLACK VAVE CORPORATION to help build what comes next. Share your experience level and we will keep you in mind for future opportunities.",
+  alternates: { canonical: "/careers" },
+};
 
 const experienceLevels = [
   {
@@ -23,13 +31,6 @@ const experienceLevels = [
     icon: Briefcase,
   },
 ];
-
-export const metadata = {
-  title: "Careers",
-  description:
-    "Join BLACK VAVE CORPORATION to help build what comes next. Share your experience level and we will keep you in mind for future opportunities.",
-  alternates: { canonical: "/careers" },
-};
 
 export default function CareersPage() {
   return (
@@ -87,12 +88,12 @@ Join us in engineering the future of business.
                     <p className="text-sm text-text-muted leading-relaxed">
                       {level.description}
                     </p>
-                    <button
-                      onClick={() => alert("Selected: " + level.label)}
-                      className="mt-4 w-full px-6 py-3 bg-accent text-primary font-semibold rounded-sm hover:bg-accent-light transition-colors duration-300"
+                    <a
+                      href={"mailto:careers@blackvave.com?subject=Application: " + level.label}
+                      className="mt-4 w-full px-6 py-3 bg-accent text-primary font-semibold rounded-sm hover:bg-accent-light transition-colors duration-300 text-center block"
                     >
                       Tell Me More
-                    </button>
+                    </a>
                   </div>
                 </Reveal>
               ))}
