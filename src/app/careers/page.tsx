@@ -1,17 +1,7 @@
-"use client";
-
-import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { CTASection } from "@/components/cta-section";
 import { Briefcase, BookUser, CircleUser } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "Careers",
-  description:
-    "Join BLACK VAVE CORPORATION to help build what comes next. Share your experience level and we will keep you in mind for future opportunities.",
-  alternates: { canonical: "/careers" },
-};
 
 const experienceLevels = [
   {
@@ -33,6 +23,13 @@ const experienceLevels = [
     icon: Briefcase,
   },
 ];
+
+export const metadata = {
+  title: "Careers",
+  description:
+    "Join BLACK VAVE CORPORATION to help build what comes next. Share your experience level and we will keep you in mind for future opportunities.",
+  alternates: { canonical: "/careers" },
+};
 
 export default function CareersPage() {
   return (
