@@ -9,7 +9,7 @@ export const navigation: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Industries", href: "/industries" },
+
   { label: "Business Domains", href: "/business-domains" },
   { label: "Insights", href: "/insights" },
   { label: "Careers", href: "/careers" },

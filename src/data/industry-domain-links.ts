@@ -14,31 +14,8 @@ export const industryDomainSlugs: Record<string, string[]> = {
     "automobile-spare-parts",
   ],
   publishing: ["media-marketing", "technology-software"],
-  manufacturing: [
-    "technology-software",
-    "automobile-spare-parts",
-  ],
+  manufacturing: ["technology-software", "automobile-spare-parts"],
   "real-estate": ["technology-software"],
   "professional-services": ["hr-workforce", "finance", "technology-software"],
   agriculture: ["agriculture", "technology-software"],
-  "startups-smes": [
-    "technology-software",
-    "hr-workforce",
-    "finance",
-    "media-marketing",
-  ],
-  "enterprise-organizations": [
-    "technology-software",
-    "hr-workforce",
-    "finance",
-    "healthcare",
-    "education-training",
-  ],
 };
-
-export function getBusinessDomainsForIndustry(slug: string): BusinessDomain[] {
-  return (industryDomainSlugs[slug] ?? []).flatMap((domainSlug) => {
-    const domain = getBusinessDomain(domainSlug);
-    return domain ? [domain] : [];
-  });
-}

@@ -21,7 +21,7 @@ const contactMethods = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 00000 00000",
+    value: "+91 8500669113",
     href: "tel:+910000000000",
   },
   {
