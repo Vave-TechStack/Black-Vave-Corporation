@@ -7,7 +7,7 @@ import { Briefcase, BookUser, CircleUser } from "lucide-react";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Join BLACK VAVE CORPORATION to help build what comes next. Share your experience level and we'll keep you in mind for future opportunities.",
+    "Join BLACK VAVE CORPORATION to help build what comes next. Share your experience level and we will keep you in mind for future opportunities.",
   alternates: { canonical: "/careers" },
 };
 
@@ -39,7 +39,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         title="Build What Comes Next."
         description="
-We're looking for people who care about quality, think rigorously and want to build technology that matters.
+We are looking for people who care about quality, think rigorously and want to build technology that matters.
 Join us in engineering the future of business.
 "
       />
@@ -67,7 +67,7 @@ Join us in engineering the future of business.
                 Share Your Experience Level
               </h2>
               <p className="mt-3 text-lg text-text-muted">
-                Tell us about your experience and we'll keep you in mind for future opportunities.
+                Tell us about your experience and we will keep you in mind for future opportunities.
               </p>
             </div>
           </Reveal>
@@ -89,7 +89,7 @@ Join us in engineering the future of business.
                       {level.description}
                     </p>
                     <button
-                      onClick={() => alert(`Selected: ${level.label}`)}
+                      onClick={() => alert("Selected: " + level.label)}
                       className="mt-4 w-full px-6 py-3 bg-accent text-primary font-semibold rounded-sm hover:bg-accent-light transition-colors duration-300"
                     >
                       Tell Me More
@@ -101,8 +101,8 @@ Join us in engineering the future of business.
           </Reveal>
 
           <CTASection
-            title="Don't See the Right Opportunity?"
-            description="We're always looking for exceptional people. Share your profile and we'll keep you in mind for future opportunities."
+            title="Do Not See the Right Opportunity?"
+            description="We are always looking for exceptional people. Share your profile and we will keep you in mind for future opportunities."
             primaryLabel="Contact Us"
             primaryHref="/contact"
             secondaryLabel="Explore Our Culture"
