@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { CTASection } from "@/components/cta-section";
-import { Award, Users, Lightbulb, TrendingUp } from "lucide-react";
+import { GraduationCap, UserGraduate, Briefcase } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -16,16 +16,19 @@ const experienceLevels = [
     value: "internship",
     label: "Internship",
     description: "0-1 years experience, students and recent graduates",
+    icon: GraduationCap,
   },
   {
     value: "fresher",
     label: "Fresher",
     description: "1-2 years experience, early career starters",
+    icon: UserGraduate,
   },
   {
     value: "experienced",
     label: "Experienced",
     description: "3+ years experience, proven professionals",
+    icon: Briefcase,
   },
 ];
 
@@ -77,9 +80,7 @@ Join us in engineering the future of business.
                     className="p-6 border border-border bg-secondary rounded-sm hover:border-accent/40 transition-colors duration-300"
                   >
                     <div className="w-12 h-12 rounded-md bg-accent/10 border border-accent/20 flex items-center justify-center mb-5">
-                      {level.value === "internship" && < icon name="GraduationCap" className="w-6 h-6 text-accent" />}
-                      {level.value === "fresher" && < icon name="UserGraduate" className="w-6 h-6 text-accent" />}
-                      {level.value === "experienced" && < icon name="Briefcase" className="w-6 h-6 text-accent" />}
+                      {level.icon && <level.icon className="w-6 h-6 text-accent" />}
                     </div>
                     <h3 className="text-lg font-semibold text-text mb-2">
                       {level.label}
@@ -109,6 +110,6 @@ Join us in engineering the future of business.
           />
         </div>
       </section>
-    </>
+    </ >
   );
 }
