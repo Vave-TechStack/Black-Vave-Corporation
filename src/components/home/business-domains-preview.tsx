@@ -21,7 +21,7 @@ export function BusinessDomainsPreview() {
                 Business Domains
               </p>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text text-balance">
-                Nine Domains. One Corporation.
+                Eight Domains. One Corporation.
               </h2>
               <p className="mt-4 text-lg text-text-muted">
                 BLACK VAVE is a multi-domain product and service company. These

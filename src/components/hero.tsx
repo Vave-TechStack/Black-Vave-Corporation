@@ -57,7 +57,7 @@ export function Hero() {
           >
             BLACK VAVE CORPORATION is a multi-domain product and service company.
             We build technology solutions for customers and provide workforce,
-            training and domain-focused services across nine approved business
+            training and domain-focused services across eight approved business
             areas.
           </motion.p>
 

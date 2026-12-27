@@ -12,7 +12,7 @@ import { CTASection } from "@/components/cta-section";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Explore the industries BLACK VAVE CORPORATION serves and their links to our nine approved Business Domains, from healthcare and education to finance, agriculture, manufacturing and more.",
+    "Explore the industries BLACK VAVE CORPORATION serves and their links to our eight approved Business Domains, from healthcare and education to finance, agriculture, manufacturing and more.",
   alternates: { canonical: "/industries" },
 };
 

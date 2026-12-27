@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { isContactRateLimited } from "@/lib/rate-limit";
+import { extractClientIp, isContactRateLimited } from "@/lib/rate-limit";
 import { businessDomainOptions } from "@/data/business-domains";
 
 /**
@@ -200,10 +200,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ success: true, delivered: false });
   }
 
-  // Use x-vercel-forwarded-for header which Vercel provides as the trusted client IP.
-  // This header is preserved even when using a proxy on top of Vercel.
-  // Falls back to "unknown" when header is missing.
-  const ip = request.headers.get("x-vercel-forwarded-for") || "unknown";
+  const ip = extractClientIp(request.headers);
   if (await isContactRateLimited(`contact:${ip}`)) {
     return NextResponse.json(
       {

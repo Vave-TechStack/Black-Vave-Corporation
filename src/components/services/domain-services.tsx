@@ -25,7 +25,7 @@ export function DomainServices() {
         <SectionHeader
           eyebrow="Business Domains"
           title="Domain Services Across the Corporation"
-          description="Alongside the detailed technology services above, BLACK VAVE covers workforce, recruitment, HR consultancy, training, finance support, agriculture, automobile, media, healthcare and food-related service areas. This summary links to the approved Business Domains instead of duplicating their detail pages."
+          description="Alongside the detailed technology services above, BLACK VAVE covers workforce, recruitment, HR consultancy, training, finance support, agriculture, automobile, media and healthcare service areas. This summary links to the approved Business Domains instead of duplicating their detail pages."
           className="mb-12"
         />
 

@@ -9,7 +9,7 @@ import { CTASection } from "@/components/cta-section";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "BLACK VAVE CORPORATION is a multi-domain product and service company. Learn how customer services, customer-built technology and BVC product concepts are separated across nine approved business domains.",
+    "BLACK VAVE CORPORATION is a multi-domain product and service company. Learn how customer services, customer-built technology and BVC product concepts are separated across eight approved business domains.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About BLACK VAVE"
         title="Multi-Domain by Design. Built for Scale."
-        description="BLACK VAVE CORPORATION works across nine approved business domains — combining customer-delivered services with technology built for customers and BVC product concepts. Scope and availability are stated explicitly, so planned offerings are never presented as live operations."
+        description="BLACK VAVE CORPORATION works across eight approved business domains — combining customer-delivered services with technology built for customers and BVC product concepts. Scope and availability are stated explicitly, so planned offerings are never presented as live operations."
       />
       <ApproachSection />
       <BusinessModelOverview />

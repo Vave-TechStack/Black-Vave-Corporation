@@ -52,7 +52,7 @@ export default function BusinessDomainsPage() {
 
       <PageHero
         eyebrow="Business Domains"
-        title="Nine Domains. One Corporation."
+        title="Eight Domains. One Corporation."
         description="BLACK VAVE CORPORATION presents its approved product and service business areas in one place — clearly separated from the technology we continue to build for clients."
       />
 

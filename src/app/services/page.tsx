@@ -9,7 +9,7 @@ import { CTASection } from "@/components/cta-section";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore BLACK VAVE CORPORATION services across technology, HR and workforce, education and training, finance support, agriculture, automobile, media, healthcare and food domains. Existing service detail pages remain the source of truth.",
+    "Explore BLACK VAVE CORPORATION services across technology, HR and workforce, education and training, finance support, agriculture, automobile, media and healthcare domains. Existing service detail pages remain the source of truth.",
   alternates: { canonical: "/services" },
 };
 
@@ -18,7 +18,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Capabilities Across Nine Business Domains"
+        title="Capabilities Across Eight Business Domains"
         description="From software engineering and dedicated teams to manpower, recruitment, HR consultancy, training and domain support, our services are presented with scope and availability kept clear."
       />
 

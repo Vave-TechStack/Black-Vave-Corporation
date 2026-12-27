@@ -13,7 +13,7 @@
  * Wraps the Upstash Ratelimit to provide the expected `isRateLimited(key)`
  * interface used by route.ts.
  */
-class UpstashRateLimiter {
+export class UpstashRateLimiter {
   private readonly ratelimit: any;
   private readonly max: number;
 
@@ -86,11 +86,15 @@ export class InMemoryRateLimiter {
   private lastCleanup = 0;
   private static readonly CLEANUP_INTERVAL_MS = 60_000;
 
-  constructor(
-    private windowMs: number,
-    private max: number,
-    private maxEntries: number = 10000
-  ) {}
+  private windowMs: number;
+  private max: number;
+  private maxEntries: number;
+
+  constructor(windowMs: number, max: number, maxEntries: number = 10000) {
+    this.windowMs = windowMs;
+    this.max = max;
+    this.maxEntries = maxEntries;
+  }
 
   async isRateLimited(key: string): Promise<boolean> {
     const now = Date.now();
@@ -160,15 +164,68 @@ export interface RateLimiter {
 }
 
 /**
+ * Fail-closed rate limiter used in production when Redis is not configured.
+ * Rejects all requests rather than silently falling back to per-instance memory.
+ */
+export class FailClosedRateLimiter implements RateLimiter {
+  private logged = false;
+
+  async isRateLimited(_key: string): Promise<boolean> {
+    if (!this.logged) {
+      this.logged = true;
+      console.error(
+        "[rate-limit] Production rate limiting is misconfigured: UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are required. Failing closed."
+      );
+    }
+    return true;
+  }
+
+  async resetKey(_key: string): Promise<void> {
+    return Promise.resolve();
+  }
+}
+
+/**
+ * Extracts the client IP from trusted proxy headers without trusting
+ * client-spoofable leftmost X-Forwarded-For values.
+ *
+ * - On Vercel: `x-vercel-forwarded-for` is set by Vercel's edge.
+ * - On GCP Cloud Run / Cloud Load Balancing: the proxy appends the
+ *   connecting client IP to the right of `x-forwarded-for`.
+ */
+export function extractClientIp(headers: Pick<Headers, "get">): string {
+  const vercelIp = headers.get("x-vercel-forwarded-for");
+  if (vercelIp) {
+    const candidate = vercelIp.split(",")[0]?.trim();
+    if (candidate && /^[a-fA-F0-9:.]+$/.test(candidate)) {
+      return candidate;
+    }
+  }
+
+  const forwardedFor = headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    const parts = forwardedFor
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const rightmost = parts[parts.length - 1];
+    if (rightmost && /^[a-fA-F0-9:.]+$/.test(rightmost)) {
+      return rightmost;
+    }
+  }
+
+  return "unknown";
+}
+
+/**
  * Factory function to create the appropriate rate limiter instance.
  * Uses dynamic imports to avoid module initialization issues during Next.js build.
  *
  * Returns a Redis-based rate limiter when UPSTASH_REDIS_REST_URL and
- * UPSTASH_REDIS_REST_TOKEN are configured. Otherwise returns an in-memory
- * limiter for local development and tests.
- *
- * Critical: In production, if Redis is unavailable, the fail-closed policy
- * rejects requests rather than silently allowing them.
+ * UPSTASH_REDIS_REST_TOKEN are configured.
+ * In production without Redis credentials, returns a FailClosedRateLimiter
+ * so protection is never silently disabled across serverless instances.
+ * In non-production (development/test), falls back to InMemoryRateLimiter.
  */
 export async function createRateLimiter(): Promise<RateLimiter> {
   const redisLimiter = await createUpstashRateLimiter();
@@ -179,13 +236,15 @@ export async function createRateLimiter(): Promise<RateLimiter> {
     return redisLimiter;
   }
 
-  // Default to in-memory limiter for local development / tests.
-  // This is NOT suitable for production multi-instance deployments.
-  const inmemory = new InMemoryRateLimiter(
+  if (process.env.NODE_ENV === "production") {
+    return new FailClosedRateLimiter();
+  }
+
+  // In-memory limiter for local development / tests only.
+  return new InMemoryRateLimiter(
     Number(process.env.CONTACT_RATE_LIMIT_WINDOW_MS || 10 * 60 * 1000),
     Number(process.env.CONTACT_RATE_LIMIT_MAX || 5)
   );
-  return inmemory;
 }
 
 /**

@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact-form";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact BLACK VAVE CORPORATION about customer technology solutions, workforce and HR services, training, finance support, agriculture, automobile, media, healthcare or food-domain enquiries. Choose an enquiry category and an optional business domain.",
+    "Contact BLACK VAVE CORPORATION about customer technology solutions, workforce and HR services, training, finance support, agriculture, automobile, media or healthcare enquiries. Choose an enquiry category and an optional business domain.",
   alternates: { canonical: "/contact" },
 };
 
@@ -50,7 +50,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's Build Something Meaningful."
-        description="Tell us about your requirement and select an enquiry category. You can also choose one of our nine approved Business Domains to help route your message."
+        description="Tell us about your requirement and select an enquiry category. You can also choose one of our eight approved Business Domains to help route your message."
       />
 
       <section className="py-16 md:py-20 bg-primary">

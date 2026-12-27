@@ -9,7 +9,7 @@ export const defaultMetadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "BLACK VAVE CORPORATION is a multi-domain product and service company providing customer technology solutions and services across technology, HR, education, finance, agriculture, automobile, media, healthcare and food-domain services.",
+    "BLACK VAVE CORPORATION is a multi-domain product and service company providing customer technology solutions and services across technology, HR, education, finance, agriculture, automobile, media and healthcare.",
   keywords: [
     "BLACK VAVE",
     "business domains",
@@ -35,7 +35,7 @@ export const defaultMetadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Multi-Domain Products, Services & Technology Solutions`,
     description:
-      "BLACK VAVE CORPORATION is a multi-domain product and service company providing customer technology solutions and services across technology, HR, education, finance, agriculture, automobile, media, healthcare and food-domain services.",
+      "BLACK VAVE CORPORATION is a multi-domain product and service company providing customer technology solutions and services across technology, HR, education, finance, agriculture, automobile, media and healthcare.",
     images: [
       {
         url: "/og-image.png",
@@ -75,7 +75,7 @@ export const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/BVC Logo.png`,
   description:
-    "BLACK VAVE CORPORATION is a multi-domain product and service company delivering customer software and technology solutions alongside workforce, training, finance-support, agriculture, automobile, media, healthcare and food-domain services.",
+    "BLACK VAVE CORPORATION is a multi-domain product and service company delivering customer software and technology solutions alongside workforce, training, finance-support, agriculture, automobile, media and healthcare services.",
   sameAs: [] as string[],
   contactPoint: {
     "@type": "ContactPoint",
