@@ -109,7 +109,7 @@ export function CanvasWave() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute bottom-0 left-0 right-0 h-[55%] opacity-70"
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-70"
       aria-hidden="true"
     />
   );

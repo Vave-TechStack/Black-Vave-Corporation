@@ -62,12 +62,20 @@ Join us in engineering the future of business.
           </Reveal>
 
           <Reveal>
-            <div className="mb-8">
+            <div className="mb-8 max-w-3xl">
               <h2 className="text-3xl md:text-4xl font-bold text-text">
-                Share Your Experience Level
+                How to Apply
               </h2>
               <p className="mt-3 text-lg text-text-muted">
-                Tell us about your experience and we will keep you in mind for future opportunities.
+                Select your experience level below to email{" "}
+                <a
+                  href="mailto:careers@blackvave.com"
+                  className="text-accent underline hover:text-accent-light"
+                >
+                  careers@blackvave.com
+                </a>
+                . Please include your resume/CV, area of interest, relevant
+                projects or portfolio links, and your availability.
               </p>
             </div>
           </Reveal>
@@ -89,10 +97,10 @@ Join us in engineering the future of business.
                       {level.description}
                     </p>
                     <a
-                      href={"mailto:careers@blackvave.com?subject=Application: " + level.label}
+                      href={"mailto:careers@blackvave.com?subject=Application: " + encodeURIComponent(level.label)}
                       className="mt-4 w-full px-6 py-3 bg-accent text-primary font-semibold rounded-sm hover:bg-accent-light transition-colors duration-300 text-center block"
                     >
-                      Tell Me More
+                      Apply via Email ({level.label})
                     </a>
                   </div>
                 </Reveal>

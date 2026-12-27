@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { ContactForm } from "@/components/contact-form";
@@ -22,7 +22,7 @@ const contactMethods = [
     icon: Phone,
     label: "Phone",
     value: "+91 8500669113",
-    href: "tel:+910000000000",
+    href: "tel:+918500669113",
   },
   {
     icon: MapPin,
@@ -35,12 +35,6 @@ const contactMethods = [
     label: "Business Hours",
     value: "Mon – Fri, 9:00 AM – 6:00 PM (IST)",
     href: undefined,
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    value: "BLACK VAVE CORPORATION",
-    href: "https://www.linkedin.com",
   },
 ];
 

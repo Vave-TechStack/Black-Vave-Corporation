@@ -72,8 +72,16 @@ export default function PrivacyPage() {
 
       <h2>8. Contact Us</h2>
       <p>
-        If you have any questions about this Privacy Policy, please contact us via
-        the contact information provided on our website.
+        If you have any questions about this Privacy Policy or wish to exercise
+        applicable privacy rights, please reach out via{" "}
+        <a href="mailto:contact@blackvave.com" className="text-accent underline">
+          contact@blackvave.com
+        </a>{" "}
+        or our{" "}
+        <a href="/contact" className="text-accent underline">
+          contact page
+        </a>
+        .
       </p>
     </LegalPage>
   );
